@@ -26,6 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 15h12 | 2 | Séjour minimal (R7) | `8be2421 `| 4 tests : 0 échec | L'arrivée le 14 juillet compte la nuit haute du 15 |
 | 7 | 18/12 16h12 | 2 | Vérifications partielles de fin de niveau | `a7a8ace` | 3 tests R7 et 9 calculs de nuits/sous-totaux : 0 échec | Classes de B absentes ; relecture et clôture en attente |
 | 8 | 18/12 16h35 | 3 | Pénalité d'annulation et annulation logique (3A-1, 3A-2a) | `32433bf` | 25 tests : 0 échec | NOTES complétées ; réservation conservée en statut ANNULEE ; hash à ajouter après le commit |
+| 9 | 18/12 16h43 | 3 | Route d'annulation (3A-2b) et réservation transactionnelle (3B-1a) | *(à compléter après commit)* | 10 tests de réservation : 0 échec ; syntaxe PHP vérifiée | Formulaire raccordé à la route ; réponse à la Question 6 ajoutée dans NOTES.md |
 
 ## Relectures croisées
 

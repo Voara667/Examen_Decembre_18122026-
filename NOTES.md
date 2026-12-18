@@ -77,6 +77,12 @@ Pour une arrivée le 14 juillet, 13 jours avant se trouve dans le palier 7 à 13
 Pour une arrivée le 15 juillet, seule la nuit d'arrivée est en haute saison : les seuils doublent.
 13 jours avant tombe alors dans le palier 4 à 13 jours, soit une pénalité de 70 %.
 
+### Question 6 — pourquoi ne pas supprimer une réservation
+
+Un `DELETE` ferait disparaître la trace de la réservation : le client, les dates et son statut d'annulation.
+Il ferait aussi perdre les montants comptables enregistrés, comme le net, la somme versée, la pénalité et le remboursement.
+Garder la ligne permet de consulter l'historique et de justifier les opérations.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

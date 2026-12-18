@@ -2,7 +2,7 @@
 
 **Nom et prénom :** ANDRIANTSITOHAINA Voaratiana Mamode
 **Numéro étudiant :** ETU4587
-**Binôme avec :** RANJOHANJATO Samuel Fortunant (ETU3889)
+**Binôme avec :** RANJOHANJATO Samuel Fortunat (ETU3889)
 
 ## Mode d'emploi
 

@@ -18,18 +18,18 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 14h00 | Claude (Sonnet) | Idées pour écrire la condition de chevauchement des réservations et fermetures (R2) | Modifiée | Remplacement de `<=` par `<` pour autoriser le départ et l'arrivée le même jour | Essais manuels sur Ylang et Vanille | `0552f34` |
+| 2 | 15h30 | GitHub Copilot | Complétion répétitive des conditions pour les remises longue durée (R8) et fidélité (R9, R10) | Modifiée | Correction de la sélection de la meilleure remise entre les deux | Test 5 nuits, 5 séjours : fidélité 8 % (74 880 Ar) | `89b4adf` |
+| 3 | 15h50 | GitHub Copilot | Squelette répétitif des calculs de taxe de séjour (R11) et d'acompte (R12) | Gardée | Vérification des formules et des arrondis | Test 2 adultes, 14 nuits : 28 000 Ar | `e395aab` |
+| 4 | 16h05 | Claude (Sonnet) | Idée d'organisation pour assembler la classe `Devis` et la route `/devis` | Modifiée | Adaptation aux noms de méthodes créés par mon binôme | Relecture du code et test global de la route | `8c0115a` |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : Copilot cumulait la remise longue durée et la fidélité au lieu de prendre uniquement la meilleure (R9) ; je l'ai vu en vérifiant le montant calculé à la main.
+2. Une chose comprise grâce à elle : La différence entre un chevauchement strict (`<`) et large (`<=`) quand un client part le jour même où un autre arrive.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R2 (disponibilité), en comparant simplement l'intervalle demandé avec les réservations actives et les périodes de fermeture.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [] Je peux expliquer l'ensemble du code livré.

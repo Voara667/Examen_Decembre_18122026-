@@ -18,18 +18,18 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 13h25 | Claude (Sonnet) | Idées de structure pour valider les dates (R1) et la capacité (R3, R4) | Modifiée | Simplification des conditions de validation et adaptation au format du projet | 12 tests (1A-1 et 1A-2) : 0 échec | `ale4065` |
+| 2 | 14h55 | GitHub Copilot | Complétion répétitive des conditions de bornes pour les saisons (R5) et le calcul par nuit (R6) | Modifiée | Ajustement des bornes de dates pour inclure la haute saison correctement | 15 tests R5 + 7 tests R6 : 0 échec | `6236bec` |
+| 3 | 15h10 | Claude (Sonnet) | Vérification logique du séjour minimal (R7) quand la nuit haute tombe en milieu de séjour | Gardée | Aucune sur la logique, ajout de commentaires simples | 4 tests R7 : 0 échec (arrivée le 14 juillet inclut la nuit du 15) | `8be2421` |
+| 4 | 16h30 | GitHub Copilot | Génération du code répétitif pour l'annulation logique et la route de réservation transactionnelle | Modifiée | Conservation du statut `ANNULEE` et raccord du formulaire à la route | 25 tests annulation + 10 tests réservation : 0 échec | `aabb701` |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : Copilot avait mis une borne exclusive sur la haute saison, ce qui faussait la nuit du 15 juillet ; je l'ai repéré en lançant les tests sur les dates limites.
+2. Une chose comprise grâce à elle : Mieux structurer une annulation logique en gardant l'historique en base (`ANNULEE`) plutôt que de supprimer la ligne.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R7 (séjour minimal), car il suffit de vérifier si au moins une nuit du séjour tombe en haute saison.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [] Je peux expliquer l'ensemble du code livré.

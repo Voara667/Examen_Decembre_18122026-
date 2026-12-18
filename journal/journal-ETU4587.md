@@ -18,9 +18,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 13h30 | 1 | Validation des dates (R1) | `5b98b31` | | Essais pas encore effectués |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 13h30 | 1 | Validation des dates (R1) | `756a439` | | Essais pas encore effectués |
+| 2 | 18/12 13h40 | 1 | Durée, adulte, capacité et bungalow (R3, R4) | `ale4065` | 12 tests (1A-1 et 1A-2) : 0 échec | covre bien chaque date  |
+| 3 | 18/12 14h40 | 1 | Clôture du niveau 1 (1C) | `36d2fd8`| 15 essais HTTP : 0 échec | Route raccordée à Validation::controler ; NOTES.md complété ; commit à faire |
 
 ## Relectures croisées
 
@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | | La route POST /devis n'appelait pas Validation::controler, donc les refus de durée, d'adulte et de capacité manquaient ; raccord fait et 15 essais repassés. | |
 | 2 | | | |
 | 3 | | | |
 

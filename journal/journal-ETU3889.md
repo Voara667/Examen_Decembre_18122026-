@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 14h24 | 1 | Contrôle de la période de fermeture (R2) | `b3905d6` |Ylang 2/0 : libre
  | Journal pas encore commité |
 | 3 | 18/12 14h28 | 1 | Route POST/devis (R2) |`da54ce8`| Vanille 2/0: occupé |
+| 4 | 18/12 15h37 | 2 | Remise de longue durée(R8) | `8ecab57` | |La deuxième fonction n'est pas operationnel(soucis de commit aussi) |
+
 
 ## Relectures croisées
 

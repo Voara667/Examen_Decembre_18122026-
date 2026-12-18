@@ -5,7 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\Tarif;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -68,19 +71,45 @@ Flight::route('POST /devis', function (): void {
         $erreurs[] = 'bungalow inexistant';
     } else {
         $erreurs = Validation::controler($d, $bungalow, $jour);
-        if ($erreurs === [] && !Disponibilite::estLibre($db, $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
-            $erreurs[] = 'Bungalow occupé sur ces dates';
+        if ($erreurs === []) {
+            if (!Disponibilite::estLibre($db, $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+                $erreurs[] = 'Bungalow occupé sur ces dates';
+            }
+            $nuits = count(Dates::nuits($d['arrivee'], $d['depart']));
+            $minimum = Tarif::sejourMinimal($d['arrivee'], $d['depart']);
+            if ($nuits < $minimum) {
+                $erreurs[] = 'séjour minimum de ' . $minimum . ' nuits';
+            }
         }
+    }
+
+    $resultat = ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false];
+    if ($erreurs === []) {
+        $devis = Devis::calculer($db, $d, $bungalow, $jour);
+        $libelleRemise = 'Remise (' . $devis['remise']['type'];
+        if ($devis['remise']['pourcentage'] > 0) {
+            $libelleRemise .= ', ' . $devis['remise']['pourcentage'] . ' %';
+        }
+        $libelleRemise .= ')';
+        $resultat = [
+            'erreurs' => [],
+            'lignes' => [
+                ['Nombre de nuits', $devis['nuits'] . ' nuits'],
+                ['Sous-total', $devis['sousTotal']],
+                [$libelleRemise, $devis['remise']['montant']],
+                ['Net', $devis['net']],
+                ['Taxe de séjour', $devis['taxe']],
+                ['Total', $devis['total']],
+                ['Acompte', $devis['acompte']],
+            ],
+            'detail' => $devis['detail'],
+            'reservable' => true,
+        ];
     }
 
     page([
         'saisie' => $d,
-        'resultat' => [
-            'erreurs' => $erreurs,
-            'lignes' => $erreurs === [] ? [['Résultat', 'Demande acceptable']] : [],
-            'detail' => [],
-            'reservable' => $erreurs === [],
-        ],
+        'resultat' => $resultat,
     ]);
 });
 

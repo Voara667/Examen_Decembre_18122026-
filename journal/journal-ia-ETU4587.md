@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** ANDRIANTSITOHAINA Voaratiana Mamode
+**Numéro étudiant :** ETU4587
+**Binôme avec :** RANJOHANJATO Samuel Fortunat (ETU3889)
 
 ## Règle
 

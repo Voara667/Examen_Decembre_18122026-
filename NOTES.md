@@ -83,6 +83,16 @@ Un `DELETE` ferait disparaître la trace de la réservation : le client, les dat
 Il ferait aussi perdre les montants comptables enregistrés, comme le net, la somme versée, la pénalité et le remboursement.
 Garder la ligne permet de consulter l'historique et de justifier les opérations.
 
+### Question 7 — double réservation et BEGIN IMMEDIATE
+
+Sans verrou, la connexion 1 vérifie que le bungalow est libre.
+Avant qu'elle insère sa réservation, la connexion 2 fait la même vérification et voit aussi le bungalow libre.
+La connexion 2 insère, puis la connexion 1 insère à son tour : deux réservations se chevauchent.
+Avec `BEGIN IMMEDIATE`, la connexion 1 réserve le droit d'écriture avant de vérifier la disponibilité.
+La connexion 2 ne peut pas commencer sa transaction d'écriture pendant ce temps.
+Après le `COMMIT` de la connexion 1, la connexion 2 revérifie les dates.
+Elle voit alors le bungalow occupé et refuse la deuxième réservation.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

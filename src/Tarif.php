@@ -33,4 +33,25 @@ final class Tarif
     {
         return self::coefficientSaison($nuit) === 150;
     }
+
+    /** Calcule le prix d'une nuit avec la saison et la majoration de week-end (R6). */
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $saison = self::coefficientSaison($nuit);
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+        $weekend = $jourSemaine === 5 || $jourSemaine === 6 ? 120 : 100;
+
+        return intdiv($prixBase * $saison * $weekend + 5000, 10000);
+    }
+
+    /** Retourne les nuits du séjour avec leur prix, sans inclure le jour du départ. */
+    public static function nuitsTarifees(int $prixBase, string $arrivee, string $depart): array
+    {
+        $nuitsTarifees = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $nuitsTarifees[] = [$nuit, self::prixNuit($prixBase, $nuit)];
+        }
+
+        return $nuitsTarifees;
+    }
 }

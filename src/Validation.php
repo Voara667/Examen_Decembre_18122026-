@@ -25,4 +25,40 @@ final class Validation
 
         return $refus;
     }
+
+    /** Contrôle la durée, les adultes et la capacité du bungalow (R3 et R4). */
+    public static function controler(array $demande, ?array $bungalow, string $aujourdhui): array
+    {
+        if ($bungalow === null) {
+            return ['bungalow inexistant'];
+        }
+
+        $arrivee = (string) $demande['arrivee'];
+        $depart = (string) $demande['depart'];
+        $refusDates = self::controlerDates($arrivee, $depart, $aujourdhui);
+        if ($refusDates !== []) {
+            return $refusDates;
+        }
+
+        $refus = [];
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $refus[] = 'plus de 30 nuits';
+        }
+
+        $adultes = (int) $demande['adultes'];
+        $enfants = (int) $demande['enfants'];
+        if ($adultes < 1) {
+            $refus[] = 'au moins un adulte';
+        }
+
+        $placesEnfants = intdiv($enfants + 1, 2);
+        $placesDemandees = $adultes + $placesEnfants;
+        $capacite = (int) $bungalow['capacite'];
+        if ($placesDemandees > $capacite) {
+            $refus[] = 'capacité (' . $adultes . ' + ' . $placesEnfants . ' = '
+                . $placesDemandees . ' places pour ' . $capacite . ')';
+        }
+
+        return $refus;
+    }
 }

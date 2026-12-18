@@ -26,15 +26,18 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 3 | R9–R10 | Client fidèle, séjour de 5 nuits avec une nuit en haute saison (exemple E) | La fidélité est non applicable en haute saison; aucune remise ne s'applique dans cet exemple. | À tester : exemple E, remise attendue « aucune ». |
 | 4 | R11 | Séjour de 14 nuits (exemple F) | Taxer au maximum 7 nuits, soit 28 000 Ar pour 2 adultes. | À tester : exemple F, taxe attendue 28 000 Ar. |
 | 5 | R10 | Client fidèle avec un séjour de 7 nuits (exemple C) | Retenir la remise de longue durée à 10 %, plus forte que la fidélité à 8 %; ne pas les cumuler. | À tester : exemple C, remise attendue 10 % (133 200 Ar). |
-| 3 | R7 | 24 → 27 décembre 2027 (3 nuits) | Refuser : au moins une nuit est dans la période des fêtes, minimum 5 nuits. | Test PHP : minimum 5, refus « Séjour minimal : 5 nuits ». |
-| 4 | R7 | 14 → 16 juillet 2027 (2 nuits) | Refuser : la nuit du 15 juillet est de haute saison, minimum 3 nuits. | Test PHP : minimum 3, refus « Séjour minimal : 3 nuits ». |
-| 5 | R7 | 20 → 23 décembre 2027 (3 nuits) | Accepter : minimum 3 nuits en haute saison, durée exactement 3 nuits. | Test PHP : minimum 3, aucun refus. |
+| 6 | R7 | 24 → 27 décembre 2027 (3 nuits) | Refuser : au moins une nuit est dans la période des fêtes, minimum 5 nuits. | Test PHP : minimum 5, refus « Séjour minimal : 5 nuits ». |
+| 7 | R7 | 14 → 16 juillet 2027 (2 nuits) | Refuser : la nuit du 15 juillet est de haute saison, minimum 3 nuits. | Test PHP : minimum 3, refus « Séjour minimal : 3 nuits ». |
+| 8 | R7 | 20 → 23 décembre 2027 (3 nuits) | Accepter : minimum 3 nuits en haute saison, durée exactement 3 nuits. | Test PHP : minimum 3, aucun refus. |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 ou plus | 0 % | 0 % à partir de 28 jours |
+| 7 à 13 jours | 30 % | 30 % de 14 à 27 jours |
+| 2 à 6 jours | 70 % | 70 % de 4 à 13 jours |
+| 0 ou 1 jour, ou arrivée dépassée | 100 % | 100 % de 0 à 3 jours, ou arrivée dépassée |
 
 ## Réponses aux questions
 
@@ -67,6 +70,12 @@ Il n'y a donc aucune remise à choisir.
 La taxe est de 2 000 Ar par adulte et par nuit, mais elle ne compte que les sept premières nuits.
 Pour deux adultes, cela fait 2 000 × 2 × 7 = 28 000 Ar.
 Même si le séjour dure 14 nuits, les nuits suivantes ne sont pas taxées.
+
+### Question 5 — pénalité selon la saison de l'arrivée
+
+Pour une arrivée le 14 juillet, 13 jours avant se trouve dans le palier 7 à 13 jours : la pénalité est de 30 %.
+Pour une arrivée le 15 juillet, seule la nuit d'arrivée est en haute saison : les seuils doublent.
+13 jours avant tombe alors dans le palier 4 à 13 jours, soit une pénalité de 70 %.
 
 ## Bogue le plus instructif
 

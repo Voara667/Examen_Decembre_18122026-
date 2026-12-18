@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** ANDRIANTSITOHAINA Voaratiana Mamode (A) et RANJOHANJATO Samuel Fortunat (B)
 **Groupe / classe :**
 
 ## Répartition du travail

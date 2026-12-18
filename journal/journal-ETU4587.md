@@ -21,13 +21,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 13h30 | 1 | Validation des dates (R1) | `756a439` | | Essais pas encore effectués |
 | 2 | 18/12 13h40 | 1 | Durée, adulte, capacité et bungalow (R3, R4) | `ale4065` | 12 tests (1A-1 et 1A-2) : 0 échec | covre bien chaque date  |
 | 3 | 18/12 14h40 | 1 | Clôture du niveau 1 (1C) | `36d2fd8`| 15 essais HTTP : 0 échec | Route raccordée à Validation::controler ; NOTES.md complété ; commit à faire |
+| 4 | 18/12 15h00 | 2 | Saisons de tarification (R5), méthodes `coefficientSaison` et `estHauteSaison` | `6236bec` | | Tests à faire |
 
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
+|---|---|---|---| 
 | 1 | | La route POST /devis n'appelait pas Validation::controler, donc les refus de durée, d'adulte et de capacité manquaient ; raccord fait et 15 essais repassés. | |
 | 2 | | | |
 | 3 | | | |

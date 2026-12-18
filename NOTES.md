@@ -19,7 +19,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R2 | Une arrivée le jour du départ d'une réservation | Libre : le jour du départ n'est pas une nuit du séjour précédent. | À tester : Ylang du 16 au 18 janvier 2027, après le départ le 16 janvier. |
+| 2 | R1 | Une date impossible comme le 30 février 2027 | Refuser la demande avec le message « date invalide ». | À tester par une requête POST, car le champ date du navigateur ne permet pas de saisir le 30 février. |
 
 ## Table de décision de l'annulation
 
@@ -40,7 +41,11 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 Un séjour va de son arrivée incluse à son départ exclu. La condition est : `arrivee1 < depart2 ET depart1 > arrivee2`. Les deux comparaisons sont strictes : une arrivée le jour d'un départ ne partage pas de nuit avec le séjour précédent.
 
-2. 
+### Question 2 — arrivée le jour d'un départ
+
+On peut accueillir un nouveau client le jour où le précédent part, car ils ne partagent aucune nuit.
+Par exemple, le premier client quitte le bungalow le matin du 16 janvier.
+Le personnel peut nettoyer le bungalow dans la journée, puis le nouveau client arrive le 16 janvier.
 
 ## Bogue le plus instructif
 

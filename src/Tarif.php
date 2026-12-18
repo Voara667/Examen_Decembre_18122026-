@@ -54,4 +54,21 @@ final class Tarif
 
         return $nuitsTarifees;
     }
+
+    /** Retourne le nombre minimal de nuits selon les nuits du séjour (R7). */
+    public static function sejourMinimal(string $arrivee, string $depart): int
+    {
+        $minimum = 1;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $moisJour = substr($nuit, 5);
+            if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+                return 5;
+            }
+            if (self::estHauteSaison($nuit)) {
+                $minimum = 3;
+            }
+        }
+
+        return $minimum;
+    }
 }

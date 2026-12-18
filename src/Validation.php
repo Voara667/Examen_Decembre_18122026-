@@ -26,6 +26,19 @@ final class Validation
         return $refus;
     }
 
+    /** Refuse un séjour plus court que le minimum requis selon R7. */
+    public static function controlerSejourMinimal(string $arrivee, string $depart): array
+    {
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        $minimum = Tarif::sejourMinimal($arrivee, $depart);
+
+        if ($nuits < $minimum) {
+            return ['Séjour minimal : ' . $minimum . ' nuits'];
+        }
+
+        return [];
+    }
+
     /** Contrôle la durée, les adultes et la capacité du bungalow (R3 et R4). */
     public static function controler(array $demande, ?array $bungalow, string $aujourdhui): array
     {

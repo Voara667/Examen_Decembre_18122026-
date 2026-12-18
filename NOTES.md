@@ -23,6 +23,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 |---|---|---|---|---|
 | 1 | R2 | Ylang du 14 au 16 janvier, puis arrivée le 16 janvier | Accepter : le jour du départ n'est pas une nuit commune. | POST /devis : « Demande acceptable » |
 | 2 | R1 | 30 février 2027 → 4 mars 2027 | Refuser avec le message « date invalide » seul. | POST /devis avec une date invalide : refus affiché. |
+| 3 | R9–R10 | Client fidèle, séjour de 5 nuits avec une nuit en haute saison (exemple E) | La fidélité est non applicable en haute saison; aucune remise ne s'applique dans cet exemple. | À tester : exemple E, remise attendue « aucune ». |
+| 4 | R11 | Séjour de 14 nuits (exemple F) | Taxer au maximum 7 nuits, soit 28 000 Ar pour 2 adultes. | À tester : exemple F, taxe attendue 28 000 Ar. |
+| 5 | R10 | Client fidèle avec un séjour de 7 nuits (exemple C) | Retenir la remise de longue durée à 10 %, plus forte que la fidélité à 8 %; ne pas les cumuler. | À tester : exemple C, remise attendue 10 % (133 200 Ar). |
 | 3 | R7 | 24 → 27 décembre 2027 (3 nuits) | Refuser : au moins une nuit est dans la période des fêtes, minimum 5 nuits. | Test PHP : minimum 5, refus « Séjour minimal : 5 nuits ». |
 | 4 | R7 | 14 → 16 juillet 2027 (2 nuits) | Refuser : la nuit du 15 juillet est de haute saison, minimum 3 nuits. | Test PHP : minimum 3, refus « Séjour minimal : 3 nuits ». |
 | 5 | R7 | 20 → 23 décembre 2027 (3 nuits) | Accepter : minimum 3 nuits en haute saison, durée exactement 3 nuits. | Test PHP : minimum 3, aucun refus. |
@@ -51,6 +54,19 @@ Un séjour va de son arrivée incluse à son départ exclu. La condition est : `
 Le jour du départ, le bungalow est libéré après la dernière nuit. Un nouveau client peut donc arriver ce même jour, sans partager une nuit avec le précédent.
 Par exemple, le premier client part le matin du 16 janvier et le personnel peut nettoyer le bungalow dans la journée avant l'arrivée du nouveau client.
 Le premier client a dormi la nuit du 15 ; le second dormira celle du 16.
+
+### Question 3 — remise non cumulable ou non applicable
+
+Dans l'exemple C, la fidélité pourrait s'appliquer, mais la remise de longue durée est plus forte : on garde seulement 10 %.
+Les deux remises sont donc possibles, mais elles ne se cumulent pas.
+Dans l'exemple E, une nuit est en haute saison : la remise de fidélité n'est pas applicable.
+Il n'y a donc aucune remise à choisir.
+
+### Question 4 — taxe limitée à sept nuits
+
+La taxe est de 2 000 Ar par adulte et par nuit, mais elle ne compte que les sept premières nuits.
+Pour deux adultes, cela fait 2 000 × 2 × 7 = 28 000 Ar.
+Même si le séjour dure 14 nuits, les nuits suivantes ne sont pas taxées.
 
 ## Bogue le plus instructif
 

@@ -26,6 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 15h47 | 2 | Choix de la meilleure remise et fidélité(R9,10) | `89b4adf` | 5 nuits, 5 séjours : fidélité 8 % (74 880 Ar) ||
 | 6 | 18/12 15h54 | 2 | Taxe de séjour(R11) | `e395aab` | 2 adultes, 14 nuits : 28 000 Ar ||
 | 7 | 18/12 16h01 | 2 | Acompte(R12) | `44e9778` | |
+| 8 | 18/12 16h07 | 2 | classe Devis et route /devis complète | `8c0115a ` | |
 
 
 ## Relectures croisées

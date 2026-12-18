@@ -11,22 +11,22 @@ class ComposerStaticInit21f5c53a28f934950934d7c3fa17975d
     );
 
     public static $prefixLengthsPsr4 = array (
-        'f' =>
+        'f' => 
         array (
             'flight\\' => 7,
         ),
-        'B' =>
+        'B' => 
         array (
             'Bungalows\\' => 10,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'flight\\' =>
+        'flight\\' => 
         array (
             0 => __DIR__ . '/..' . '/flightphp/core/flight',
         ),
-        'Bungalows\\' =>
+        'Bungalows\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),

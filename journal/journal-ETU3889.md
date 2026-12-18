@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
  | Journal pas encore commité |
 | 3 | 18/12 14h28 | 1 | Route POST/devis (R2) |`da54ce8`| Vanille 2/0: occupé |
 | 4 | 18/12 15h37 | 2 | Remise de longue durée(R8) | `8ecab57` | |La deuxième fonction n'est pas operationnel(soucis de commit aussi) |
+| 5 | 18/12 15h47 | 2 | Choix de la meilleure remise et fidélité(R9,10) | `89b4adf` | ||
 
 
 ## Relectures croisées

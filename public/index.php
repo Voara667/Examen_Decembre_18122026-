@@ -9,6 +9,7 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 use Bungalows\Tarif;
 use Bungalows\Validation;
 
@@ -120,6 +121,21 @@ Flight::route('POST /annuler/@id', function (string $id): void {
         'message' => [
             'type' => $resultat['ok'] ? 'ok' : 'erreur',
             'texte' => $resultat['texte'],
+        ],
+    ]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $resultat = Reservation::enregistrer(Base::ouvrir(), demande(), jourDuFormulaire());
+    $texte = $resultat['ok']
+        ? 'Réservation enregistrée, acompte versé : '
+            . number_format($resultat['acompte'], 0, ',', ' ') . ' Ar'
+        : implode(', ', $resultat['erreurs']);
+
+    page([
+        'message' => [
+            'type' => $resultat['ok'] ? 'ok' : 'erreur',
+            'texte' => $texte,
         ],
     ]);
 });

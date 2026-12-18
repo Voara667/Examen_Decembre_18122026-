@@ -59,7 +59,12 @@ final class Reservation
         $devis = Devis::calculer($db, $demande, $bungalow, $aujourdhui);
         $id = self::inserer($db, $demande, $devis, $aujourdhui);
 
-        return ['ok' => true, 'erreurs' => [], 'id' => $id];
+        return [
+            'ok' => true,
+            'erreurs' => [],
+            'id' => $id,
+            'acompte' => $devis['acompte'],
+        ];
     }
 
     /** Insère les valeurs calculées et retourne l'identifiant créé. */

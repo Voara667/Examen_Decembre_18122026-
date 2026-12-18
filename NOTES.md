@@ -15,12 +15,17 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+- `Tarif` : calcule les coefficients saisonniers, les prix par nuit avec le week-end, le détail tarifé des nuits et la durée minimale (R5 à R7).
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
 | 1 | R2 | Ylang du 14 au 16 janvier, puis arrivée le 16 janvier | Accepter : le jour du départ n'est pas une nuit commune. | POST /devis : « Demande acceptable » |
 | 2 | R1 | 30 février 2027 → 4 mars 2027 | Refuser avec le message « date invalide » seul. | POST /devis avec une date invalide : refus affiché. |
+| 3 | R7 | 24 → 27 décembre 2027 (3 nuits) | Refuser : au moins une nuit est dans la période des fêtes, minimum 5 nuits. | Test PHP : minimum 5, refus « Séjour minimal : 5 nuits ». |
+| 4 | R7 | 14 → 16 juillet 2027 (2 nuits) | Refuser : la nuit du 15 juillet est de haute saison, minimum 3 nuits. | Test PHP : minimum 3, refus « Séjour minimal : 3 nuits ». |
+| 5 | R7 | 20 → 23 décembre 2027 (3 nuits) | Accepter : minimum 3 nuits en haute saison, durée exactement 3 nuits. | Test PHP : minimum 3, aucun refus. |
 
 ## Table de décision de l'annulation
 

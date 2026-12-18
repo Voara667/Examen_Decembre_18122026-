@@ -24,6 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 15h00 | 2 | Saisons de tarification (R5), méthodes `coefficientSaison` et `estHauteSaison` | `6236bec` | 15 tests : 0 échec | Bornes des saisons et prédicat haute saison vérifiés |
 | 5 | 18/12 15h05 | 2 | Prix d'une nuit et nuits tarifées (R6) | `c6be4cc` | 7 tests : 0 échec | |
 | 6 | 18/12 15h12 | 2 | Séjour minimal (R7) | `8be2421 `| 4 tests : 0 échec | L'arrivée le 14 juillet compte la nuit haute du 15 |
+| 7 | 18/12 16h12 | 2 | Vérifications partielles de fin de niveau (2C-2) | | 3 tests R7 et 9 calculs de nuits/sous-totaux : 0 échec | Classes de B absentes ; relecture et clôture en attente |
 
 ## Relectures croisées
 

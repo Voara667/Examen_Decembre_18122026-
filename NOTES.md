@@ -19,7 +19,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | 30 février 2027 → 4 mars 2027 | Refuser avec « date invalide » seul | POST /devis avec une date invalide : refus affiché |
+| 2 | R2 | Ylang 14 → 16 janvier, puis arrivée le 16 janvier | Accepter : le jour du départ n'est pas une nuit commune | POST /devis : « Demande acceptable » |
 
 ## Table de décision de l'annulation
 
@@ -40,7 +41,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 Un séjour va de son arrivée incluse à son départ exclu. La condition est : `arrivee1 < depart2 ET depart1 > arrivee2`. Les deux comparaisons sont strictes : une arrivée le jour d'un départ ne partage pas de nuit avec le séjour précédent.
 
-2. 
+### Question 2 — arrivée le jour d'un départ
+
+Le jour du départ, le bungalow est libéré après la dernière nuit.  
+Un nouveau client peut donc arriver ce même jour, sans partager une nuit avec le précédent.  
+Par exemple, le premier client part le 16 janvier et le suivant arrive le 16 janvier.  
+Le premier a dormi la nuit du 15, le second dormira celle du 16.
 
 ## Bogue le plus instructif
 

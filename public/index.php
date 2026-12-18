@@ -67,7 +67,7 @@ Flight::route('POST /devis', function (): void {
     if ($bungalow === false) {
         $erreurs[] = 'bungalow inexistant';
     } else {
-        $erreurs = Validation::controlerDates($d['arrivee'], $d['depart'], $jour);
+        $erreurs = Validation::controler($d, $bungalow, $jour);
         if ($erreurs === [] && !Disponibilite::estLibre($db, $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
             $erreurs[] = 'Bungalow occupé sur ces dates';
         }

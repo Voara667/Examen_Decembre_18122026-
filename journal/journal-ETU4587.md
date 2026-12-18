@@ -20,14 +20,18 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 13h30 | 1 | Validation des dates (R1) | `756a439` | | Essais pas encore effectués |
 | 2 | 18/12 13h40 | 1 | Durée, adulte, capacité et bungalow (R3, R4) | `ale4065` | 12 tests (1A-1 et 1A-2) : 0 échec | covre bien chaque date  |
-| 3 | 18/12 14h40 | 1 | Clôture du niveau 1 (1C) | `36d2fd8`| 15 essais HTTP : 0 échec | Route raccordée à Validation::controler ; NOTES.md complété ; commit à faire |
+| 3 | 18/12 14h40 | 1 | Clôture du niveau 1  | `36d2fd8`| 15 essais HTTP : 0 échec | Route raccordée à Validation::controler ; NOTES.md complété ; commit à faire |
+| 4 | 18/12 15h00 | 2 | Saisons de tarification (R5), méthodes `coefficientSaison` et `estHauteSaison` | `6236bec` | 15 tests : 0 échec | Bornes des saisons et prédicat haute saison vérifiés |
+| 5 | 18/12 15h05 | 2 | Prix d'une nuit et nuits tarifées (R6) | `c6be4cc` | 7 tests : 0 échec | |
+| 6 | 18/12 15h12 | 2 | Séjour minimal (R7) | `8be2421 `| 4 tests : 0 échec | L'arrivée le 14 juillet compte la nuit haute du 15 |
+| 7 | 18/12 16h12 | 2 | Vérifications partielles de fin de niveau | `a7a8ace` | 3 tests R7 et 9 calculs de nuits/sous-totaux : 0 échec | Classes de B absentes ; relecture et clôture en attente |
 
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
+|---|---|---|---| 
 | 1 | | La route POST /devis n'appelait pas Validation::controler, donc les refus de durée, d'adulte et de capacité manquaient ; raccord fait et 15 essais repassés. | |
 | 2 | | | |
 | 3 | | | |

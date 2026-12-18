@@ -22,7 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 13h40 | 1 | Durée, adulte, capacité et bungalow (R3, R4) | `ale4065` | 12 tests (1A-1 et 1A-2) : 0 échec | covre bien chaque date  |
 | 3 | 18/12 14h40 | 1 | Clôture du niveau 1 (1C) | `36d2fd8`| 15 essais HTTP : 0 échec | Route raccordée à Validation::controler ; NOTES.md complété ; commit à faire |
 | 4 | 18/12 15h00 | 2 | Saisons de tarification (R5), méthodes `coefficientSaison` et `estHauteSaison` | `6236bec` | 15 tests : 0 échec | Bornes des saisons et prédicat haute saison vérifiés |
-| 5 | 18/12 15h05 | 2 | Prix d'une nuit et nuits tarifées (R6) | | 7 tests : 0 échec | Hash à compléter après le commit |
+| 5 | 18/12 15h05 | 2 | Prix d'une nuit et nuits tarifées (R6) | `c6be4cc` | 7 tests : 0 échec | |
 
 ## Relectures croisées
 
